@@ -1,0 +1,90 @@
+﻿<UserControl x:Class="Raptorify.AddMusicPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Raptorify"
+             mc:Ignorable="d" 
+             d:DesignHeight="670" d:DesignWidth="800">
+    <Grid>
+        <Border x:Name="AddMusicPageBorder" Background="#2D2D30" BorderBrush="Black" BorderThickness="0,2,2,0">
+            <Viewbox Stretch="Fill">
+                <Canvas Height="670" Width="800">
+
+                    <!-- Title -->
+                    <TextBlock Canvas.Left="250" Canvas.Top="30" Text="Add Music"
+                               FontSize="32" FontWeight="Bold" Foreground="White" />
+
+                    <!-- Image Drop Zone -->
+                    <Border Canvas.Left="275" Canvas.Top="100" Width="250" Height="250"
+                            Background="#3E3E42" BorderBrush="#5A5A5E" BorderThickness="2" CornerRadius="8"
+                            x:Name="ImageDropZone" AllowDrop="True"
+                            DragEnter="ImageDrop_DragEnter" DragLeave="ImageDrop_DragLeave"
+                            Drop="ImageDrop_Drop">
+                        <Grid>
+                            <StackPanel x:Name="ImagePlaceholder"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE158;" FontFamily="Segoe MDL2 Assets"
+                                           FontSize="40" Foreground="#888" HorizontalAlignment="Center" />
+                                <TextBlock Text="Drop image here" Foreground="#888"
+                                           FontSize="14" HorizontalAlignment="Center" Margin="0,5,0,0" />
+                                <TextBlock Text="or click Browse below" Foreground="#666"
+                                           FontSize="11" HorizontalAlignment="Center" />
+                            </StackPanel>
+                            <Rectangle x:Name="ImagePreview" RadiusX="8" RadiusY="8">
+                                <Rectangle.Fill>
+                                    <ImageBrush Stretch="Fill"/>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                        </Grid>
+                    </Border>
+
+                    <!-- Browse Image Button -->
+                    <Button Canvas.Left="310" Canvas.Top="370" Width="180" Height="35"
+                            Content="Browse Image" FontSize="14"
+                            Background="#0078D4" Foreground="White" BorderThickness="0"
+                            Click="BrowseImage_Click" Cursor="Hand" />
+
+                    <!-- Song Name -->
+                    <TextBlock Canvas.Left="200" Canvas.Top="435" Text="Song Name:"
+                               Foreground="White" FontSize="16" />
+                    <TextBox Canvas.Left="200" Canvas.Top="460" Width="400" Height="35"
+                             x:Name="SongNameTextBox" FontSize="14"
+                             Background="#3E3E42" Foreground="White" BorderBrush="#5A5A5E"
+                             VerticalContentAlignment="Center" Padding="8,0" />
+
+                    <!-- Audio Drop Zone -->
+                    <Border Canvas.Left="200" Canvas.Top="515" Width="400" Height="60"
+                            Background="#3E3E42" BorderBrush="#5A5A5E" BorderThickness="2"
+                            CornerRadius="8" x:Name="AudioDropZone" AllowDrop="True"
+                            DragEnter="AudioDrop_DragEnter" DragLeave="AudioDrop_DragLeave"
+                            Drop="AudioDrop_Drop">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+                            <TextBlock Text="&#xE189;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="20" Foreground="#888" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock x:Name="AudioFileLabel" Text="Drop audio file here or click Browse"
+                                       Foreground="#888" FontSize="13" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Browse Audio Button -->
+                    <Button Canvas.Left="310" Canvas.Top="590" Width="180" Height="35"
+                            Content="Browse Audio" FontSize="14"
+                            Background="#0078D4" Foreground="White" BorderThickness="0"
+                            Click="BrowseAudio_Click" Cursor="Hand" />
+
+                    <!-- Error Message -->
+                    <TextBlock Canvas.Left="200" Canvas.Top="632" x:Name="ErrorMessage"
+                               Text="" Foreground="#FF4444" FontSize="13" FontWeight="SemiBold" />
+
+                    <!-- Submit Button -->
+                    <Button Canvas.Left="565" Canvas.Top="590" Width="130" Height="35"
+                            Content="Add Song" FontSize="14" FontWeight="Bold"
+                            Background="#28A745" Foreground="White" BorderThickness="0"
+                            Click="Submit_Click" Cursor="Hand" />
+
+                </Canvas>
+            </Viewbox>
+        </Border>
+    </Grid>
+</UserControl>

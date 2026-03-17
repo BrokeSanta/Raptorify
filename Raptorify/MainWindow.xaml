@@ -1,0 +1,43 @@
+﻿<Window x:Class="Raptorify.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Raptorify"
+        mc:Ignorable="d"
+        x:Name="MainScreen"
+        MinHeight="500"
+        MinWidth="800"
+        Title="Raptorify" Height="750" Width="1200">
+    <Grid RenderTransformOrigin="0.33,0.499">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+        <Border BorderBrush="Black" BorderThickness="0,0,2,2">
+            <ScrollViewer x:Name="MusicLeftGrid" Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="LeftPanel" Background="#4A5B6A"/>
+            </ScrollViewer>
+        </Border>
+        <Border Background="#4A5B7A" Grid.Column="1" BorderBrush="Black" BorderThickness="0,0,0,2">
+            <ContentControl x:Name="PageHost" Grid.Column="1"/>
+        </Border>
+        <Grid Grid.Row="1" Grid.Column="0" Background="#1e1e1e">
+            <Rectangle x:Name="BottomSongImage" RadiusX="10" RadiusY="10" Width="65" Height="65" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0">
+                <Rectangle.Fill>
+                    <ImageBrush Stretch="Fill"/>
+                </Rectangle.Fill>
+            </Rectangle>
+            <TextBlock x:Name="BottomSongName" VerticalAlignment="Center" FontSize="20" FontFamily="Constantia" Margin="80,0,0,0" Foreground="Azure" TextTrimming="CharacterEllipsis"/>
+        </Grid>
+        <Grid Grid.Column="1" Grid.Row="1" Background="#1e1e1e">
+            <Image Stretch="Fill" Width="50" Height="40" VerticalAlignment="Top" x:Name="PlayOrStopImage"/>
+            <Image Stretch="Fill" Width="50" Height="40" VerticalAlignment="Top" Margin="-100,0,0,0" x:Name="ShuffleImage"/>
+            <Image Stretch="Fill" Width="50" Height="40" VerticalAlignment="Top" Margin="100,0,0,0" x:Name="RepeatImage"/>
+        </Grid>
+    </Grid>
+</Window>

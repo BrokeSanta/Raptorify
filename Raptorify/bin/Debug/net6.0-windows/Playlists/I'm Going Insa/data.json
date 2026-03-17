@@ -1,0 +1,22 @@
+{
+  "name": "I'm Going Insa",
+  "description": "What the fuck is going on?",
+  "imagelarge": "Playlists/I'm Going Insa/imagelarge.jpg",
+  "songs": [
+    {
+      "name": "Sigma Song",
+      "path": "Music/Sigma Song/Sigma Song.mp3",
+      "imagelarge": "Music/Sigma Song/imagelarge.jpg"
+    },
+    {
+      "name": "Sigma Songe",
+      "path": "Music/Sigma Songe/Sigma Songe.mp3",
+      "imagelarge": "Music/Sigma Songe/imagelarge.jpg"
+    },
+    {
+      "name": "Viriconium",
+      "path": "Music/Viriconium/Viriconium.mp3",
+      "imagelarge": "Music/Viriconium/imagelarge.jpg"
+    }
+  ]
+}

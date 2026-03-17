@@ -1,0 +1,674 @@
+﻿using NAudio.CoreAudioApi;
+using NAudio.Wave;
+using NAudio.Wave.SampleProviders;
+using NLayer.NAudioSupport;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+using NAudio.Vorbis;
+
+namespace Project_Sigmaraptor
+{
+    public class AutoDisposeSampleProvider : ISampleProvider, IDisposable
+    {
+        private readonly ISampleProvider sampleSource;
+        private readonly WaveStream waveStream;
+        private readonly bool looping;
+        private bool disposed;
+        private bool finished;
+        public event Action Finished;
+
+        public WaveFormat WaveFormat => sampleSource.WaveFormat;
+
+        public AutoDisposeSampleProvider(ISampleProvider source, WaveStream stream, bool looping)
+        {
+            this.sampleSource = source;
+            this.waveStream = stream;
+            this.looping = looping;
+        }
+
+        public int Read(float[] buffer, int offset, int count)
+        {
+            if (disposed || finished) return 0;
+
+            int total = 0;
+            while (total < count)
+            {
+                int read = sampleSource.Read(buffer, offset + total, count - total);
+                if (read == 0)
+                {
+                    if (looping)
+                    {
+                        waveStream.Position = 0;
+                        continue;
+                    }
+                    else
+                    {
+                        finished = true;
+                        // Fire the event off the audio thread to avoid deadlocks.
+                        var handler = Finished;
+                        if (handler != null)
+                        {
+                            Task.Run(() => handler.Invoke());
+                        }
+                        return total;
+                    }
+                }
+                total += read;
+            }
+            return total;
+        }
+
+        public void Dispose()
+        {
+            if (!disposed)
+            {
+                disposed = true;
+                Finished = null;
+                waveStream?.Dispose();
+            }
+        }
+    }
+    internal static class AudioPlatform
+    {
+        public static bool IsWindows => RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+        public static IWavePlayer CreateOutput()
+        {
+            if (IsWindows)
+            {
+                return new WasapiOut(AudioClientShareMode.Shared, 40);
+            }
+            else
+            {
+                return new NAudio.Sdl2.WaveOutSdl();
+            }
+        }
+        public static WaveStream CreateReader(string path)
+        {
+            string ext = Path.GetExtension(path).ToLowerInvariant();
+            if (ext == ".ogg")
+            {
+                return new VorbisWaveReader(path);
+            }
+            if (IsWindows)
+            {
+                return new AudioFileReader(path);
+            }
+            return ext switch
+            {
+                ".mp3" => new Mp3FileReaderBase(path,wf => new Mp3FrameDecompressor(wf)),
+                ".wav" => new WaveFileReader(path),
+                _ => throw new NotSupportedException($"Audio format not supported: {ext}")
+            };
+        }
+        public static WaveStream CreateReader(Stream stream, string path)
+        {
+            string ext = Path.GetExtension(path).ToLowerInvariant();
+            if (ext == ".ogg")
+            {
+                return new VorbisWaveReader(stream);
+            }
+            if (IsWindows)
+            {
+                return new StreamMediaFoundationReader(stream);
+            }
+
+            return ext switch
+            {
+                ".mp3" => new Mp3FileReaderBase(stream, wf => new Mp3FrameDecompressor(wf)),
+                ".wav" => new WaveFileReader(stream),
+                _ => throw new NotSupportedException($"Audio format not supported on this platform: {ext}")
+            };
+        }
+    }
+    internal class AudioInstance : IDisposable
+    {
+        public string name { get; }
+        public WaveStream reader { get; private set; }
+        public VolumeSampleProvider isample { get; private set; }
+        public bool looping { get; }
+        public long savedposition;
+        public string path;
+        public string actualname { get; }
+        public AutoDisposeSampleProvider eventiful { get; private set; }
+        private Stream owningStream;
+        private bool disposed = false;
+        public bool isPlaying { get; set; } = false;
+
+        public AudioInstance(string name, string path, byte[] cachedBytes, int volume, bool looping)
+        {
+            this.name = name ?? throw new ArgumentNullException(nameof(name));
+            this.path = path ?? throw new ArgumentNullException(nameof(path));
+            this.actualname = System.IO.Path.GetFileNameWithoutExtension(path);
+            this.looping = looping;
+
+            if (cachedBytes != null)
+            {
+                owningStream = new MemoryStream(cachedBytes, writable: false);
+                reader = AudioPlatform.CreateReader(owningStream, path);
+            }
+            else
+            {
+                reader = AudioPlatform.CreateReader(path);
+            }
+
+            var sampleProvider = reader.ToSampleProvider();
+            var sampleprovider = new AutoDisposeSampleProvider(sampleProvider, reader, this.looping);
+            eventiful = sampleprovider;
+            var resampled = new WdlResamplingSampleProvider(sampleprovider, 48000);
+            var stereo = resampled.WaveFormat.Channels == 1 ? resampled.ToStereo() : resampled;
+            isample = new VolumeSampleProvider(stereo) { Volume = Math.Clamp(volume / 100f, 0f, 1f) };
+        }
+
+        // Convenience overload for non-cached usage
+        public AudioInstance(string name, string path, int volume, bool looping)
+            : this(name, path, null, volume, looping) { }
+
+        public void Dispose()
+        {
+            if (disposed)
+                return;
+            disposed = true;
+
+            // AutoDisposeSampleProvider.Dispose() already disposes the reader,
+            // so we must NOT dispose reader a second time.
+            eventiful?.Dispose();
+
+            // Dispose the MemoryStream if we created one
+            owningStream?.Dispose();
+
+            eventiful = null;
+            isample = null;
+            reader = null;
+            owningStream = null;
+        }
+    }
+
+    internal class AudioSystem : IDisposable
+    {
+        private Dictionary<string, AudioInstance> audiolist;
+        private Dictionary<string, Action> activehandlers;
+        private Dictionary<string, byte[]> audioCache;
+        private IWavePlayer player;
+        private MixingSampleProvider mixer;
+        private bool disposed;
+        private readonly object audiolock = new object();
+
+        public AudioSystem()
+        {
+            audiolist = new Dictionary<string, AudioInstance>(StringComparer.Ordinal);
+            activehandlers = new();
+            audioCache = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+            disposed = false;
+            player = AudioPlatform.CreateOutput();
+
+            mixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(48000, 2))
+            {
+                ReadFully = true
+            };
+
+            player.Init(mixer);
+            player.Play();
+        }
+
+        private float AudioScaling(int volume)
+        {
+            return Math.Clamp(volume / 100f, 0f, 1f);
+        }
+
+        public void Cache(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("Path cannot be null or empty", nameof(path));
+            if (!File.Exists(path))
+                throw new FileNotFoundException($"Audio file not found: {path}");
+
+            lock (audiolock)
+            {
+                if (!audioCache.ContainsKey(path))
+                    audioCache[path] = File.ReadAllBytes(path);
+            }
+        }
+
+        public void Uncache(string path)
+        {
+            lock (audiolock)
+            {
+                audioCache.Remove(path);
+            }
+        }
+
+        public void Instantiate(string name, string path, int volume, bool looping)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+            if (string.IsNullOrWhiteSpace(path))
+                throw new ArgumentException("Path cannot be null or empty", nameof(path));
+            if (!File.Exists(path))
+                throw new FileNotFoundException($"Audio file not found: {path}");
+            byte[]? cached;
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+                audioCache.TryGetValue(path, out cached);
+            }
+            AudioInstance instance;
+            try
+            {
+                instance = new AudioInstance(name, path, cached, volume, looping);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error instantiating audio '{name}': {ex.Message}");
+                throw;
+            }
+            lock (audiolock)
+            {
+                if (disposed)
+                {
+                    instance.Dispose();
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+                }
+                if (audiolist.ContainsKey(name))
+                    DeleteInternal(name);
+                audiolist.Add(name, instance);
+            }
+        }
+
+        public Task Play(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+
+                var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+                // Detach any previous finished handler for this name
+                if (activehandlers.TryGetValue(name, out var oldHandler))
+                {
+                    if (instance.eventiful != null)
+                        instance.eventiful.Finished -= oldHandler;
+                    activehandlers.Remove(name);
+                }
+
+                Action action = null;
+                action = () =>
+                {
+                    lock (audiolock)
+                    {
+                        if (instance.eventiful != null)
+                            instance.eventiful.Finished -= action;
+
+                        activehandlers.Remove(name);
+                        instance.isPlaying = false;
+
+                        try { mixer.RemoveMixerInput(instance.isample); } catch { }
+                    }
+                    tcs.TrySetResult(true);
+                };
+
+                activehandlers[name] = action;
+                instance.eventiful.Finished += action;
+
+                // Remove then re-add to mixer to ensure a clean start
+                try { mixer.RemoveMixerInput(instance.isample); } catch { }
+
+                instance.reader.Position = 0;
+                instance.isPlaying = true;
+
+                try
+                {
+                    mixer.AddMixerInput(instance.isample);
+                }
+                catch (Exception ex)
+                {
+                    instance.eventiful.Finished -= action;
+                    activehandlers.Remove(name);
+                    instance.isPlaying = false;
+                    Console.WriteLine($"Error adding mixer input: {ex.Message}");
+                    throw;
+                }
+
+                return tcs.Task;
+            }
+        }
+
+        public void ChangeVolume(string name, int volume)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+
+                instance.isample.Volume = AudioScaling(volume);
+            }
+        }
+        public TimeSpan GetPosition(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+                return instance.reader.CurrentTime;
+            }
+        }
+        public TimeSpan GetDuration(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+                return instance.reader.TotalTime;
+            }
+        }
+        public bool GetIfPlaying(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+                return instance.isPlaying;
+            }
+        }
+
+        public void Seek(string name, TimeSpan time)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+                try
+                {
+                    instance.reader.CurrentTime = time;
+                    instance.savedposition = instance.reader.Position;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error seeking audio '{name}': {ex.Message}");
+                    throw;
+                }
+            }
+        }
+
+        public void Stop(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+
+            lock (audiolock)
+            {
+                if (disposed)
+                    return;
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                {
+                    Console.WriteLine($"Warning: Audio instance '{name}' not found for Stop");
+                    return;
+                }
+
+                try
+                {
+                    instance.savedposition = instance.reader.Position;
+                    mixer.RemoveMixerInput(instance.isample);
+                    instance.isPlaying = false;
+
+                    if (activehandlers.TryGetValue(name, out var handler))
+                    {
+                        instance.eventiful.Finished -= handler;
+                        activehandlers.Remove(name);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error stopping audio '{name}': {ex.Message}");
+                }
+            }
+        }
+
+        public void Resume(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+
+                if (!audiolist.TryGetValue(name, out var instance))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+
+                if (instance.isPlaying)
+                    throw new InvalidOperationException($"Audio instance '{name}' is already playing");
+
+                try
+                {
+                    instance.reader.Position = instance.savedposition;
+                    instance.isPlaying = true;
+                    mixer.AddMixerInput(instance.isample);
+                }
+                catch (Exception ex)
+                {
+                    instance.isPlaying = false;
+                    Console.WriteLine($"Error resuming audio '{name}': {ex.Message}");
+                    throw;
+                }
+            }
+        }
+
+        public void Delete(string name)
+        {
+            lock (audiolock)
+            {
+                DeleteInternal(name);
+            }
+        }
+
+        private void DeleteInternal(string name)
+        {
+            if (!audiolist.TryGetValue(name, out var oldInstance))
+                return;
+
+            try
+            {
+                if (activehandlers.TryGetValue(name, out var handler))
+                {
+                    oldInstance.eventiful.Finished -= handler;
+                    activehandlers.Remove(name);
+                }
+
+                try
+                {
+                    mixer.RemoveMixerInput(oldInstance.isample);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Warning: Error removing mixer input for '{name}': {ex.Message}");
+                }
+
+                oldInstance.isPlaying = false;
+                oldInstance.Dispose();
+                audiolist.Remove(name);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting audio instance '{name}': {ex.Message}");
+            }
+        }
+
+        public Task PlayAndForget(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Name cannot be null or empty", nameof(name));
+            string path;
+            int volume;
+            bool looping;
+            byte[]? cached;
+            lock (audiolock)
+            {
+                if (disposed)
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+                if (!audiolist.TryGetValue(name, out var template))
+                    throw new KeyNotFoundException($"Audio instance '{name}' not found");
+                path = template.path;
+                volume = (int)(template.isample.Volume * 100);
+                looping = template.looping;
+                audioCache.TryGetValue(path, out cached);
+            }
+            AudioInstance clone;
+            try
+            {
+                clone = new AudioInstance(name, path, cached, volume, looping);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error creating audio clone for '{name}': {ex.Message}");
+                throw;
+            }
+            var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            Action finishedhandler = null;
+            finishedhandler = () =>
+            {
+                if (clone.eventiful != null)
+                    clone.eventiful.Finished -= finishedhandler;
+
+                lock (audiolock)
+                {
+                    if (!disposed)
+                    {
+                        try
+                        {
+                            mixer.RemoveMixerInput(clone.isample);
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Error removing clone mixer input: {ex.Message}");
+                        }
+                    }
+                }
+
+                clone?.Dispose();
+                tcs.TrySetResult(true);
+            };
+
+            clone.eventiful.Finished += finishedhandler;
+
+            lock (audiolock)
+            {
+                if (disposed)
+                {
+                    clone.Dispose();
+                    throw new ObjectDisposedException(nameof(AudioSystem));
+                }
+
+                try
+                {
+                    mixer.AddMixerInput(clone.isample);
+                }
+                catch (Exception ex)
+                {
+                    clone.eventiful.Finished -= finishedhandler;
+                    clone.Dispose();
+                    Console.WriteLine($"Error adding clone mixer input: {ex.Message}");
+                    throw;
+                }
+            }
+
+            return tcs.Task;
+        }
+
+        public void Dispose()
+        {
+            lock (audiolock)
+            {
+                if (disposed)
+                    return;
+
+                disposed = true;
+
+                try
+                {
+                    player?.Stop();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error stopping output: {ex.Message}");
+                }
+
+                foreach (var kvp in activehandlers)
+                {
+                    if (audiolist.TryGetValue(kvp.Key, out var instance))
+                    {
+                        try
+                        {
+                            instance.eventiful.Finished -= kvp.Value;
+                        }
+                        catch { }
+                    }
+                }
+                activehandlers.Clear();
+
+                foreach (var instance in audiolist.Values.ToArray())
+                {
+                    try
+                    {
+                        mixer.RemoveMixerInput(instance.isample);
+                    }
+                    catch { }
+
+                    instance.Dispose();
+                }
+
+                audiolist.Clear();
+                audioCache.Clear();
+
+                try
+                {
+                    player?.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error disposing output: {ex.Message}");
+                }
+            }
+        }
+    }
+}

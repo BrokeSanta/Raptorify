@@ -1,0 +1,17 @@
+{
+  "name": "Bob bobinson was a very good man bless his soul bla bla",
+  "description": "What the fuck is going on?",
+  "imagelarge": "Playlists/Bob bobinson was a very good man bless his soul bla bla/imagelarge.jpg",
+  "songs": [
+    {
+      "name": "Sigma Songe",
+      "path": "Music/Sigma Songe/Sigma Songe.mp3",
+      "imagelarge": "Music/Sigma Songe/imagelarge.jpg"
+    },
+    {
+      "name": "Sigma Songer",
+      "path": "Music/Sigma Songer/Sigma Songer.mp3",
+      "imagelarge": "Music/Sigma Songer/imagelarge.jpg"
+    }
+  ]
+}

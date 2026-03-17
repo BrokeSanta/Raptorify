@@ -1,0 +1,17 @@
+{
+  "name": "Neu Playlister",
+  "description": "hello niggers",
+  "imagelarge": "Playlists/Neu Playlister/imagelarge.jpg",
+  "songs": [
+    {
+      "name": "Viriconiuma",
+      "path": "Music/Viriconiuma/Viriconiuma.mp3",
+      "imagelarge": "Music/Viriconiuma/imagelarge.jpg"
+    },
+    {
+      "name": "Viriconiuma",
+      "path": "Music/Viriconiuma/Viriconiuma.mp3",
+      "imagelarge": "Music/Viriconiuma/imagelarge.jpg"
+    }
+  ]
+}

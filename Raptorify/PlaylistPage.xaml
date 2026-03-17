@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="Raptorify.PlaylistPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Raptorify"
+             mc:Ignorable="d" 
+             d:DesignHeight="670" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100*"/>
+            <RowDefinition Height="180*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Border BorderBrush="Black" BorderThickness="0,2,2,2" Grid.Row="0">
+                <Viewbox Stretch="Fill">
+                    <Canvas Width="800" Height="268" x:Name="Rowzerocanvas">
+                        <Rectangle x:Name="PlaylistImage" Width="200" Height="200" RadiusX="20" RadiusY="20" Canvas.Top="34" Canvas.Left="15">
+                            <Rectangle.Fill>
+                                <ImageBrush Stretch="Fill"/>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <TextBlock x:Name="PlaylistName" FontSize="35" MaxWidth="555" Width="555" Height="50" Canvas.Left="230" Canvas.Top="80" TextTrimming="CharacterEllipsis" FontFamily="Constantia"/>
+                        <TextBlock x:Name="DescriptionName" FontSize="20" Width="550" MaxWidth="550" Height="138" Canvas.Top="130" Canvas.Left="230" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" FontFamily="Constantia"/>
+                    </Canvas>
+                </Viewbox>
+            </Border>
+        </Grid>
+        <ScrollViewer x:Name="MusicRightGrid" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="RightPanel"/>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

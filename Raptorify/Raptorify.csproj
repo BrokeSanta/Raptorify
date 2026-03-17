@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>zencigot.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\activeshuffle.png" />
+    <None Remove="Resources\AddPlaylistIcon.jpg" />
+    <None Remove="Resources\add_music_icon.jpg" />
+    <None Remove="Resources\fallback_song.jpg" />
+    <None Remove="Resources\nonactiveshuffle.png" />
+    <None Remove="Resources\no_album.jpg" />
+    <None Remove="Resources\playimage.png" />
+    <None Remove="Resources\playingimage.png" />
+    <None Remove="Resources\RemoveFromPlaylist.png" />
+    <None Remove="Resources\repeatactive.png" />
+    <None Remove="Resources\repeatnonactive.png" />
+    <None Remove="Resources\zencigot.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="zencigot.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="14.11.0" />
+    <PackageReference Include="Magick.NET.Core" Version="14.11.0" />
+    <PackageReference Include="NAudio" Version="2.3.0" />
+    <PackageReference Include="NAudio.Lame" Version="2.1.0" />
+    <PackageReference Include="NAudio.Sdl2" Version="2.2.6" />
+    <PackageReference Include="NAudio.Sdl2.Library" Version="2.30.3" />
+    <PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="NLayer" Version="1.16.0" />
+    <PackageReference Include="NLayer.NAudioSupport" Version="1.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\activeshuffle.png" />
+    <Resource Include="Resources\AddPlaylistIcon.jpg" />
+    <Resource Include="Resources\add_music_icon.jpg" />
+    <Resource Include="Resources\fallback_song.jpg" />
+    <Resource Include="Resources\nonactiveshuffle.png" />
+    <Resource Include="Resources\no_album.jpg" />
+    <Resource Include="Resources\playimage.png" />
+    <Resource Include="Resources\playingimage.png" />
+    <Resource Include="Resources\RemoveFromPlaylist.png" />
+    <Resource Include="Resources\repeatactive.png" />
+    <Resource Include="Resources\repeatnonactive.png" />
+    <Resource Include="Resources\zencigot.ico" />
+  </ItemGroup>
+
+</Project>

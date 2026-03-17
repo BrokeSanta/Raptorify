@@ -1,0 +1,476 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\setups\\Raptorify\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\audiosystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\audiosystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\raptorify.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\raptorify.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\playlistpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\playlistpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\playlistpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\playlistpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addmusicpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addmusicpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addmusicbutton.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addmusicbutton.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\managersystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\managersystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\weakreferencestuff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\weakreferencestuff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addplaylistbutton.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addplaylistbutton.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addplaylistbutton.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addplaylistbutton.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addplaylistpageone.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addplaylistpageone.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addplaylistpageone.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addplaylistpageone.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\playlistchoice.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\playlistchoice.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addmusicpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addmusicpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\addmusicbutton.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\addmusicbutton.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\playlistchoice.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\playlistchoice.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\aad6be2495d0a786b94b3514a5b6903407fe2d6a75ad7e505df6a9d895927867\\XamlReader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\rowtemplate.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\rowtemplate.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\rowtemplate.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\rowtemplate.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Program Files\\dotnet\\sdk\\9.0.305\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\8eacd696d24a5b526df9416d92bbca5241b94e48cf1d0457c21a05d9f340df5d\\XamlReader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\setups\\raptorify\\raptorify\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|solutionrelative:raptorify\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\users\\efe1g\\.nuget\\packages\\naudio.vorbis\\1.5.0\\contentfiles\\any\\netstandard2.0\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.32.dll||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{765F9A05-49E6-4875-9E78-E5DBE738619F}|Raptorify\\Raptorify.csproj|c:\\users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.64.dll||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{dcc4ea97-1c0c-482b-b205-e541c0df9728}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AddMusicButton.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddMusicButton.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\AddMusicButton.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddMusicButton.xaml.cs",
+              "RelativeToolTip": "Raptorify\\AddMusicButton.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwB8AAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T17:56:06.436Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\MainWindow.xaml.cs",
+              "RelativeToolTip": "Raptorify\\MainWindow.xaml.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T16:03:49.812Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "WeakReferenceStuff.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\WeakReferenceStuff.cs",
+              "RelativeDocumentMoniker": "Raptorify\\WeakReferenceStuff.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\WeakReferenceStuff.cs",
+              "RelativeToolTip": "Raptorify\\WeakReferenceStuff.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA6wB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-08T12:17:09.778Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AddPlaylistButton.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistButton.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\AddPlaylistButton.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistButton.xaml",
+              "RelativeToolTip": "Raptorify\\AddPlaylistButton.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-16T14:08:03.353Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AddPlaylistButton.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistButton.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\AddPlaylistButton.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistButton.xaml.cs",
+              "RelativeToolTip": "Raptorify\\AddPlaylistButton.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T14:08:15.394Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AddMusicPage.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddMusicPage.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\AddMusicPage.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddMusicPage.xaml",
+              "RelativeToolTip": "Raptorify\\AddMusicPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-13T15:24:48.168Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AudioSystem.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AudioSystem.cs",
+              "RelativeDocumentMoniker": "Raptorify\\AudioSystem.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AudioSystem.cs",
+              "RelativeToolTip": "Raptorify\\AudioSystem.cs",
+              "ViewState": "AgIAAF8AAAAAAAAAAAAAwBgCAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T16:06:16.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ManagerSystem.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\ManagerSystem.cs",
+              "RelativeDocumentMoniker": "Raptorify\\ManagerSystem.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\ManagerSystem.cs",
+              "RelativeToolTip": "Raptorify\\ManagerSystem.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAxwEgAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-13T14:06:37.613Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AddPlaylistPageOne.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistPageOne.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\AddPlaylistPageOne.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistPageOne.xaml",
+              "RelativeToolTip": "Raptorify\\AddPlaylistPageOne.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-16T14:51:59.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AddPlaylistPageOne.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistPageOne.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\AddPlaylistPageOne.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddPlaylistPageOne.xaml.cs",
+              "RelativeToolTip": "Raptorify\\AddPlaylistPageOne.xaml.cs",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAowJgAAABfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-16T14:52:45.263Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PlaylistPage.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\PlaylistPage.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\PlaylistPage.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\PlaylistPage.xaml",
+              "RelativeToolTip": "Raptorify\\PlaylistPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-21T18:54:07.658Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Raptorify.csproj",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\Raptorify.csproj",
+              "RelativeDocumentMoniker": "Raptorify\\Raptorify.csproj",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\Raptorify.csproj",
+              "RelativeToolTip": "Raptorify\\Raptorify.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-13T14:06:17.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PlaylistPage.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\PlaylistPage.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\PlaylistPage.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\PlaylistPage.xaml.cs",
+              "RelativeToolTip": "Raptorify\\PlaylistPage.xaml.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAnwCYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-21T20:13:33.895Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AddMusicPage.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddMusicPage.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\AddMusicPage.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddMusicPage.xaml.cs",
+              "RelativeToolTip": "Raptorify\\AddMusicPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T16:03:16.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PlaylistChoice.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\PlaylistChoice.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\PlaylistChoice.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\PlaylistChoice.xaml.cs",
+              "RelativeToolTip": "Raptorify\\PlaylistChoice.xaml.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAIBJwBcAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-28T17:19:13.613Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AddMusicButton.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\AddMusicButton.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\AddMusicButton.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\AddMusicButton.xaml",
+              "RelativeToolTip": "Raptorify\\AddMusicButton.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-03-08T17:46:04.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\MainWindow.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\MainWindow.xaml",
+              "RelativeToolTip": "Raptorify\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-17T15:25:15.86Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "PlaylistChoice.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\PlaylistChoice.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\PlaylistChoice.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\PlaylistChoice.xaml",
+              "RelativeToolTip": "Raptorify\\PlaylistChoice.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-28T16:51:13.019Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeDocumentMoniker": "..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeToolTip": "..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAAB4TAAAAAAAAAAD4vzMTAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-03-16T10:02:17.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "RowTemplate.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\RowTemplate.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\RowTemplate.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\RowTemplate.xaml.cs",
+              "RelativeToolTip": "Raptorify\\RowTemplate.xaml.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAIBJwCgAAABWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-17T16:43:20.117Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "XamlReader.cs",
+              "DocumentMoniker": "C:\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\aad6be2495d0a786b94b3514a5b6903407fe2d6a75ad7e505df6a9d895927867\\XamlReader.cs",
+              "RelativeDocumentMoniker": "..\\..\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\aad6be2495d0a786b94b3514a5b6903407fe2d6a75ad7e505df6a9d895927867\\XamlReader.cs",
+              "ToolTip": "C:\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\aad6be2495d0a786b94b3514a5b6903407fe2d6a75ad7e505df6a9d895927867\\XamlReader.cs",
+              "RelativeToolTip": "..\\..\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\aad6be2495d0a786b94b3514a5b6903407fe2d6a75ad7e505df6a9d895927867\\XamlReader.cs",
+              "ViewState": "AgIAAKABAAAAAAAAAAAwwLUBAAACAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T18:54:25.212Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "XamlReader.cs",
+              "DocumentMoniker": "C:\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\8eacd696d24a5b526df9416d92bbca5241b94e48cf1d0457c21a05d9f340df5d\\XamlReader.cs",
+              "RelativeDocumentMoniker": "..\\..\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\8eacd696d24a5b526df9416d92bbca5241b94e48cf1d0457c21a05d9f340df5d\\XamlReader.cs",
+              "ToolTip": "C:\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\8eacd696d24a5b526df9416d92bbca5241b94e48cf1d0457c21a05d9f340df5d\\XamlReader.cs",
+              "RelativeToolTip": "..\\..\\Users\\efe1g\\AppData\\Local\\Temp\\.vsdbgsrc\\8eacd696d24a5b526df9416d92bbca5241b94e48cf1d0457c21a05d9f340df5d\\XamlReader.cs",
+              "ViewState": "AgIAAHsBAAAAAAAAAAAwwJABAAACAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-21T21:16:42.506Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "RowTemplate.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\RowTemplate.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\RowTemplate.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\RowTemplate.xaml",
+              "RelativeToolTip": "Raptorify\\RowTemplate.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-17T16:20:30.477Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\efe1g\\.nuget\\packages\\naudio.vorbis\\1.5.0\\contentFiles\\any\\netstandard2.0\\README.md",
+              "RelativeDocumentMoniker": "..\\..\\Users\\efe1g\\.nuget\\packages\\naudio.vorbis\\1.5.0\\contentFiles\\any\\netstandard2.0\\README.md",
+              "ToolTip": "C:\\Users\\efe1g\\.nuget\\packages\\naudio.vorbis\\1.5.0\\contentFiles\\any\\netstandard2.0\\README.md [Read Only]",
+              "RelativeToolTip": "..\\..\\Users\\efe1g\\.nuget\\packages\\naudio.vorbis\\1.5.0\\contentFiles\\any\\netstandard2.0\\README.md [Read Only]",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAADAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-03-03T22:28:14.648Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "libmp3lame.32.dll",
+              "DocumentMoniker": "C:\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.32.dll",
+              "RelativeDocumentMoniker": "..\\..\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.32.dll",
+              "ToolTip": "C:\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.32.dll",
+              "RelativeToolTip": "..\\..\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.32.dll",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001697|",
+              "WhenOpened": "2026-02-13T16:38:21.184Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Microsoft.PackageDependencyResolution.targets",
+              "DocumentMoniker": "C:\\Program Files\\dotnet\\sdk\\9.0.305\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets",
+              "RelativeDocumentMoniker": "..\\..\\Program Files\\dotnet\\sdk\\9.0.305\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets",
+              "ToolTip": "C:\\Program Files\\dotnet\\sdk\\9.0.305\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets",
+              "RelativeToolTip": "..\\..\\Program Files\\dotnet\\sdk\\9.0.305\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets",
+              "ViewState": "AgIAAOQBAAAAAAAAAABBwAkBAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-03-08T12:33:24.347Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\App.xaml.cs",
+              "RelativeDocumentMoniker": "Raptorify\\App.xaml.cs",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\App.xaml.cs",
+              "RelativeToolTip": "Raptorify\\App.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-12T12:37:25.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\setups\\Raptorify\\Raptorify\\App.xaml",
+              "RelativeDocumentMoniker": "Raptorify\\App.xaml",
+              "ToolTip": "C:\\setups\\Raptorify\\Raptorify\\App.xaml",
+              "RelativeToolTip": "Raptorify\\App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-12T12:37:02.739Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "libmp3lame.64.dll",
+              "DocumentMoniker": "C:\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.64.dll",
+              "RelativeDocumentMoniker": "..\\..\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.64.dll",
+              "ToolTip": "C:\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.64.dll",
+              "RelativeToolTip": "..\\..\\Users\\efe1g\\.nuget\\packages\\naudio.lame\\2.1.0\\build\\libmp3lame.64.dll",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001697|",
+              "WhenOpened": "2026-02-13T16:38:24.137Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
