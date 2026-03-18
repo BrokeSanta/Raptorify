@@ -30,7 +30,7 @@ namespace Project_Sigmaraptor
             this.waveStream = stream;
             this.looping = looping;
         }
-
+        [System.Runtime.CompilerServices.SkipLocalsInit]
         public int Read(float[] buffer, int offset, int count)
         {
             if (disposed || finished) return 0;
@@ -70,6 +70,36 @@ namespace Project_Sigmaraptor
                 disposed = true;
                 Finished = null;
                 waveStream?.Dispose();
+            }
+        }
+    }
+    public unsafe struct NativeBuffer : IDisposable
+    {
+        public byte* Pointer;
+        public int Length;
+        public NativeBuffer(int length)
+        {
+            Pointer = (byte*)NativeMemory.Alloc((nuint)length);
+            Length = length;
+        }
+        public readonly byte[] ToManagedArray()
+        {
+            if (Pointer == null)
+                throw new ObjectDisposedException(nameof(NativeBuffer));
+            byte[] managed = new byte[Length];
+            fixed (byte* dst = managed)
+            {
+                Buffer.MemoryCopy(Pointer, dst, Length, Length);
+            }
+            return managed;
+        }
+        public void Dispose()
+        {
+            if (Pointer != null)
+            {
+                NativeMemory.Free(Pointer);
+                Pointer = null;
+                Length = 0;
             }
         }
     }
@@ -139,16 +169,18 @@ namespace Project_Sigmaraptor
         private bool disposed = false;
         public bool isPlaying { get; set; } = false;
 
-        public AudioInstance(string name, string path, byte[] cachedBytes, int volume, bool looping)
+        public AudioInstance(string name, string path, NativeBuffer? cached, int volume, bool looping)
         {
             this.name = name ?? throw new ArgumentNullException(nameof(name));
             this.path = path ?? throw new ArgumentNullException(nameof(path));
             this.actualname = System.IO.Path.GetFileNameWithoutExtension(path);
             this.looping = looping;
-
-            if (cachedBytes != null)
+            if (cached.HasValue)
             {
-                owningStream = new MemoryStream(cachedBytes, writable: false);
+                unsafe
+                {
+                    owningStream = new UnmanagedMemoryStream(cached.Value.Pointer, cached.Value.Length);
+                }
                 reader = AudioPlatform.CreateReader(owningStream, path);
             }
             else
@@ -166,7 +198,7 @@ namespace Project_Sigmaraptor
 
         // Convenience overload for non-cached usage
         public AudioInstance(string name, string path, int volume, bool looping)
-            : this(name, path, null, volume, looping) { }
+            : this(name, path, (NativeBuffer?)null, volume, looping) { }
 
         public void Dispose()
         {
@@ -192,7 +224,7 @@ namespace Project_Sigmaraptor
     {
         private Dictionary<string, AudioInstance> audiolist;
         private Dictionary<string, Action> activehandlers;
-        private Dictionary<string, byte[]> audioCache;
+        private Dictionary<string, NativeBuffer> audioCache;
         private IWavePlayer player;
         private MixingSampleProvider mixer;
         private bool disposed;
@@ -202,7 +234,7 @@ namespace Project_Sigmaraptor
         {
             audiolist = new Dictionary<string, AudioInstance>(StringComparer.Ordinal);
             activehandlers = new();
-            audioCache = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+            audioCache = new Dictionary<string, NativeBuffer>(StringComparer.OrdinalIgnoreCase);
             disposed = false;
             player = AudioPlatform.CreateOutput();
 
@@ -230,7 +262,26 @@ namespace Project_Sigmaraptor
             lock (audiolock)
             {
                 if (!audioCache.ContainsKey(path))
-                    audioCache[path] = File.ReadAllBytes(path);
+                {
+                    byte[] temp = File.ReadAllBytes(path);
+                    var buffer = new NativeBuffer(temp.Length);
+                    try
+                    {
+                        unsafe
+                        {
+                            fixed (byte* src = temp)
+                            {
+                                Buffer.MemoryCopy(src, buffer.Pointer, buffer.Length, temp.Length);
+                            }
+                        }
+                        audioCache[path] = buffer;
+                    }
+                    catch
+                    {
+                        buffer.Dispose();
+                        throw;
+                    }
+                }
             }
         }
 
@@ -238,7 +289,11 @@ namespace Project_Sigmaraptor
         {
             lock (audiolock)
             {
-                audioCache.Remove(path);
+                if (audioCache.TryGetValue(path, out var buffer))
+                {
+                    buffer.Dispose(); // FREE the native memory!
+                    audioCache.Remove(path);
+                }
             }
         }
 
@@ -250,12 +305,15 @@ namespace Project_Sigmaraptor
                 throw new ArgumentException("Path cannot be null or empty", nameof(path));
             if (!File.Exists(path))
                 throw new FileNotFoundException($"Audio file not found: {path}");
-            byte[]? cached;
+            NativeBuffer? cached = null;
             lock (audiolock)
             {
                 if (disposed)
                     throw new ObjectDisposedException(nameof(AudioSystem));
-                audioCache.TryGetValue(path, out cached);
+                if (audioCache.TryGetValue(path, out var nativeBuffer))
+                {
+                    cached = nativeBuffer;
+                }
             }
             AudioInstance instance;
             try
@@ -541,7 +599,7 @@ namespace Project_Sigmaraptor
             string path;
             int volume;
             bool looping;
-            byte[]? cached;
+            NativeBuffer? cached = null;
             lock (audiolock)
             {
                 if (disposed)
@@ -551,7 +609,11 @@ namespace Project_Sigmaraptor
                 path = template.path;
                 volume = (int)(template.isample.Volume * 100);
                 looping = template.looping;
-                audioCache.TryGetValue(path, out cached);
+
+                if (audioCache.TryGetValue(path, out var nativeBuffer))
+                {
+                    cached = nativeBuffer;
+                }
             }
             AudioInstance clone;
             try
@@ -658,8 +720,11 @@ namespace Project_Sigmaraptor
                 }
 
                 audiolist.Clear();
+                foreach (var buffer in audioCache.Values)
+                {
+                    buffer.Dispose();
+                }
                 audioCache.Clear();
-
                 try
                 {
                     player?.Dispose();

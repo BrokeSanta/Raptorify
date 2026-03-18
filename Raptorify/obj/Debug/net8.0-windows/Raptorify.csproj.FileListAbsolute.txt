@@ -80,3 +80,8 @@ C:\setups\Raptorify\Raptorify\bin\Debug\net8.0-windows\runtimes\osx-x64\native\l
 C:\setups\Raptorify\Raptorify\bin\Debug\net8.0-windows\runtimes\win-arm64\native\SDL2.dll
 C:\setups\Raptorify\Raptorify\bin\Debug\net8.0-windows\runtimes\win-x64\native\SDL2.dll
 C:\setups\Raptorify\Raptorify\bin\Debug\net8.0-windows\runtimes\win-x86\native\SDL2.dll
+C:\setups\Raptorify\Raptorify\obj\Debug\net8.0-windows\Raptorify.sourcelink.json
+C:\setups\Raptorify\Raptorify\obj\Debug\net8.0-windows\AddMusicToPlaylistPage.g.cs
+C:\setups\Raptorify\Raptorify\obj\Debug\net8.0-windows\AddMusicToPlaylistPage.baml
+C:\setups\Raptorify\Raptorify\obj\Debug\net8.0-windows\AudioSelectionBox.g.cs
+C:\setups\Raptorify\Raptorify\obj\Debug\net8.0-windows\AudioSelectionBox.baml

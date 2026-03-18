@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Raptorify")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5dd0cf0793c45d30c28eec8744e83967a52dbc4d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Raptorify")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Raptorify")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

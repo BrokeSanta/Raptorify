@@ -150,7 +150,8 @@ namespace Raptorify
             string imagePath = _selectedImagePath ?? CopyResourceToTemp(AppImages.NoAlbumPlaylist);
 
             RaptorPlaylist newplaylist = new RaptorPlaylist(safeName, description, imagePath, new List<Guid>());
-            WeakReferenceMessenger.Default.Send(new CreatePlaylistStepTwoMessage(newplaylist));
+            newplaylist.SaveAsJson();
+            WeakReferenceMessenger.Default.Send(new AddMusicToPlaylistMessage(newplaylist));
         }
 
         // ===== HELPERS =====

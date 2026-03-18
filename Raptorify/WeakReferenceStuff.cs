@@ -23,8 +23,8 @@ namespace Raptorify
     {
         public LeftPanelAddingMessaging(int number) : base(number) { }
     }
-    public class CreatePlaylistStepTwoMessage : ValueChangedMessage<RaptorPlaylist>
+    public class AddMusicToPlaylistMessage : ValueChangedMessage<RaptorPlaylist>
     {
-        public CreatePlaylistStepTwoMessage(RaptorPlaylist playlist) : base(playlist) { }
+        public AddMusicToPlaylistMessage(RaptorPlaylist playlist) : base(playlist) { }
     }
 }

@@ -28,10 +28,12 @@ namespace Raptorify
         public MainWindow()
         {
             InitializeComponent();
-            tracks = ManagerSystem.GetMusic();
+            MainScreen.Closing += MainWindow_Closing;
             ad = new();
-            ad.Instantiate("bobo", "game_theory.mp3", 40, true);
+            ad.Cache("sponge.mp3");
+            ad.Instantiate("bobo", "sponge.mp3", 50, true);
             ad.Play("bobo");
+            tracks = ManagerSystem.GetMusic();
             GeneralSetUp();
             SetUpLeft();
             WeakReferenceMessenger.Default.Register<PlaylistClickedMessage>(this, (r, m) =>
@@ -64,9 +66,11 @@ namespace Raptorify
                 else
                     PageHost.Content = null;
             });
-            WeakReferenceMessenger.Default.Register<CreatePlaylistStepTwoMessage>(this, (r, m) =>
+            WeakReferenceMessenger.Default.Register<AddMusicToPlaylistMessage>(this, (r, m) =>
             {
-
+                var AdditionPage = new AddMusicToPlaylistPage() { playlist = m.Value };
+                AdditionPage.Init(tracks);
+                PageHost.Content = AdditionPage;
             });
         }
         private void SetUpLeft()
@@ -91,6 +95,11 @@ namespace Raptorify
             PlayOrStopImage.Source = AppImages.Play;
             RepeatImage.Source = AppImages.RepeatNonActive;
             ShuffleImage.Source = AppImages.ShuffleNonActive;
+        }
+        private void MainWindow_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            // Dispose your audio system here
+            ad?.Dispose();
         }
     }
 }

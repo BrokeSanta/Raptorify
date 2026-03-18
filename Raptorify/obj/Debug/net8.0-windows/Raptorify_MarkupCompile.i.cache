@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\setups\Raptorify\Raptorify\App.xaml
-8-570392014
+10-447826752
 2-1122132063
-161617747645
+18630553922
 224-1740395040
-AddMusicButton.xaml;AddMusicPage.xaml;AddPlaylistButton.xaml;AddPlaylistPageOne.xaml;MainWindow.xaml;PlaylistChoice.xaml;PlaylistPage.xaml;RowTemplate.xaml;
+AddMusicButton.xaml;AddMusicPage.xaml;AddMusicToPlaylistPage.xaml;AddPlaylistButton.xaml;AddPlaylistPageOne.xaml;AudioSelectionBox.xaml;MainWindow.xaml;PlaylistChoice.xaml;PlaylistPage.xaml;RowTemplate.xaml;
 
 False
 

@@ -8,10 +8,16 @@
     <Compile Update="AddMusicPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="AddMusicToPlaylistPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="AddPlaylistButton.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="AddPlaylistPageOne.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="AudioSelectionBox.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="PlaylistChoice.xaml.cs">
